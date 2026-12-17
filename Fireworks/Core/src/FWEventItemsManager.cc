@@ -255,15 +255,17 @@ void FWEventItemsManager::setFrom(const FWConfiguration& iFrom) {
       }
     }
 
-    FWPhysicsObjectDesc desc(name,
-                             TClass::GetClass(type.c_str()),
-                             purpose,
-                             dp,
-                             moduleLabel,
-                             productInstanceLabel,
-                             processName,
-                             filterExpression,
-                             layer);
+    // a type without a dictionary, as in a configuration from a release that had other types
+    TClass* itemClass = TClass::GetClass(type.c_str());
+    if (itemClass == nullptr || itemClass->GetTypeInfo() == nullptr) {
+      fwLog(fwlog::kError) << "Collection '" << name
+                           << "' of the configuration is left out: no dictionary for its type, " << type << std::endl;
+      delete proxyConfig;
+      continue;
+    }
+
+    FWPhysicsObjectDesc desc(
+        name, itemClass, purpose, dp, moduleLabel, productInstanceLabel, processName, filterExpression, layer);
 
     newItems.push_back(add(desc, proxyConfig, false));
   }
