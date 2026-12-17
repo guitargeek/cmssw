@@ -49,7 +49,6 @@ void DumpFWRecoGeometry::analyze(const edm::Event& event, const edm::EventSetup&
   Float_t v_translation[3];
   Float_t v_matrix[9];
 
-  tree->SetBranchStyle(0);
   tree->Branch("id", &v_id, "id/i");
   tree->Branch("points", &v_vertex, "points[24]/F");
   tree->Branch("topology", &v_params, "topology[9]/F");
